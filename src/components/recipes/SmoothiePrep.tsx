@@ -106,38 +106,40 @@ export const SmoothiePrep: React.FC<SmoothiePrepProps> = ({ smoothie, onChange, 
   };
 
   return (
-    <div className="flex flex-col flex-1 min-h-0 w-full">
-      {/* Live Blender Stage */}
-      <div className="flex-1 flex flex-col items-center justify-center px-4 min-h-0">
-        <div
-          ref={blenderRef}
-          className={`relative w-full max-w-[270px] sm:max-w-[320px] aspect-square flex flex-col items-center justify-center touch-none ${
-            smoothie.blendingNow ? 'animate-blender-shake' : ''
-          }`}
-        >
-          <DishRenderer
-            showPlate={false}
-            dish={{
-              recipe: 'smoothie',
-              smoothie,
-              pizza: { sauceLevel: 0, sauceStrokes: [], cheeseCount: 0, toppings: [] },
-              cake: { flavor: 'vanilla', frosting: null, frostingSpread: 0, frostingStrokes: [], decorations: [] },
-              sundae: { container: 'cone', scoops: [], syrup: null, whippedCream: false, sprinkles: false, cherry: false },
-            }}
-          />
+    <div className="flex flex-col flex-1 min-h-0 w-full relative">
+      {/* Live 3D Blender Counter Stage */}
+      <div className="flex-1 flex flex-col items-center justify-end sm:justify-center px-3 pb-3 sm:pb-4 min-h-0 counter-3d-stage">
+        <div className="relative w-full max-w-[350px] sm:max-w-[420px] flex items-center justify-center">
+          <div className="counter-3d-plane absolute -inset-x-6 bottom-0 h-28 rounded-[32px] wood-table-3d border-4 border-[#78350F]" />
+          <div
+            ref={blenderRef}
+            className={`relative w-full max-w-[265px] sm:max-w-[315px] aspect-square flex flex-col items-center justify-center touch-none z-10 ${
+              smoothie.blendingNow ? 'animate-blender-shake' : ''
+            }`}
+          >
+            <DishRenderer
+              showPlate={false}
+              dish={{
+                recipe: 'smoothie',
+                smoothie,
+                pizza: { shape: 'round', doughRolled: true, sauceType: 'tomato', sauceLevel: 0, sauceStrokes: [], cheeseCount: 0, toppings: [] },
+                cake: { flavor: 'vanilla', frosting: null, frostingSpread: 0, frostingStrokes: [], decorations: [] },
+                sundae: { container: 'cone', scoops: [], syrup: null, whippedCream: false, sprinkles: false, cherry: false },
+              }}
+            />
 
-          {/* Blender motor base beneath pitcher when not yet served */}
-          {!smoothie.blended && (
-            <div className="-mt-7 w-36 h-12 rounded-2xl bg-rose-500 border-4 border-[#4A2C1D] shadow-md flex items-center justify-center gap-2">
-              <div className={`w-4 h-4 rounded-full border-2 border-[#4A2C1D] ${smoothie.blendingNow ? 'bg-yellow-300 animate-ping' : 'bg-white'}`} />
-              <div className="w-8 h-2.5 rounded-full bg-[#4A2C1D]/30" />
-            </div>
-          )}
+            {!smoothie.blended && (
+              <div className="-mt-7 w-36 h-12 rounded-2xl bg-gradient-to-b from-rose-400 to-red-600 border-4 border-[#451A03] shadow-[0_6px_0_#7F1D1D] flex items-center justify-center gap-2">
+                <div className={`w-4 h-4 rounded-full border-2 border-[#451A03] ${smoothie.blendingNow ? 'bg-yellow-300 animate-ping' : 'bg-white'}`} />
+                <div className="w-8 h-2.5 rounded-full bg-[#451A03]/30" />
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Bottom Tray */}
-      <div className="wood-plank border-t-4 border-[#4A2C1D] px-3 pt-3 pb-4 sm:px-6 sm:pb-5 shrink-0">
+      {/* 3D Toy Arcade Tray */}
+      <div className="wood-plank border-t-[5px] border-[#451A03] px-3 pt-3 pb-4 sm:px-6 sm:pb-5 shrink-0 z-20">
         <div className="max-w-xl mx-auto flex items-center gap-2.5 sm:gap-4">
           {!smoothie.blended ? (
             <>
@@ -156,18 +158,18 @@ export const SmoothiePrep: React.FC<SmoothiePrepProps> = ({ smoothie, onChange, 
                 ))}
               </div>
 
-              {/* Big Glowing Blend Button */}
               <button
                 type="button"
                 aria-label="Blend smoothie"
                 disabled={smoothie.blendingNow}
                 onClick={handleBlend}
-                className={`w-22 sm:w-26 h-36 sm:h-40 rounded-3xl border-4 border-[#4A2C1D] bg-gradient-to-b from-amber-300 to-orange-400 shadow-[0_6px_0_#4A2C1D] active:translate-y-1.5 active:shadow-[0_2px_0_#4A2C1D] flex flex-col items-center justify-center gap-1.5 transition-transform shrink-0 ${
+                className={`relative overflow-hidden w-[76px] sm:w-26 h-32 sm:h-40 rounded-3xl border-4 border-[#451A03] bg-gradient-to-b from-yellow-300 via-amber-400 to-orange-500 shadow-[0_7px_0_#78350F] active:translate-y-[5px] active:shadow-[0_2px_0_#78350F] flex flex-col items-center justify-center gap-1 transition-all shrink-0 ${
                   smoothie.ingredients.length > 0 && !smoothie.blendingNow ? 'animate-pulse-glow' : ''
                 }`}
               >
-                <BlendButtonIcon className="w-12 h-12 sm:w-14 sm:h-14" />
-                <span className="text-sm sm:text-base font-bold text-[#4A2C1D]">Blend!</span>
+                <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-2.5 right-2.5 h-3 rounded-full bg-white/55" />
+                <BlendButtonIcon className="w-11 h-11 sm:w-14 sm:h-14 relative z-10" />
+                <span className="text-xs sm:text-base font-bold text-[#451A03] relative z-10">Blend!</span>
               </button>
             </>
           ) : (
@@ -188,7 +190,6 @@ export const SmoothiePrep: React.FC<SmoothiePrepProps> = ({ smoothie, onChange, 
                 ))}
               </div>
 
-              {/* Big Glowing Green Drink Button */}
               <button
                 type="button"
                 aria-label="Drink smoothie"
@@ -197,10 +198,11 @@ export const SmoothiePrep: React.FC<SmoothiePrepProps> = ({ smoothie, onChange, 
                   sound.playDing();
                   onServe();
                 }}
-                className="w-22 sm:w-26 h-24 sm:h-28 rounded-3xl border-4 border-[#14532D] bg-gradient-to-b from-emerald-400 to-green-500 shadow-[0_6px_0_#14532D] active:translate-y-1.5 active:shadow-[0_2px_0_#14532D] flex flex-col items-center justify-center gap-1 transition-transform shrink-0 animate-pulse-glow"
+                className="relative overflow-hidden w-[76px] sm:w-26 h-24 sm:h-28 rounded-3xl border-4 border-[#14532D] bg-gradient-to-b from-emerald-300 via-emerald-400 to-green-600 shadow-[0_7px_0_#14532D] active:translate-y-[5px] active:shadow-[0_2px_0_#14532D] flex flex-col items-center justify-center gap-1 transition-all shrink-0 animate-pulse-glow"
               >
-                <Check className="w-11 h-11 text-white stroke-[4]" />
-                <span className="text-sm sm:text-base font-bold text-white drop-shadow-sm">Drink!</span>
+                <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-2.5 right-2.5 h-3 rounded-full bg-white/55" />
+                <Check className="w-10 h-10 text-white stroke-[4] relative z-10" />
+                <span className="text-xs sm:text-base font-bold text-white drop-shadow-sm relative z-10">Drink!</span>
               </button>
             </>
           )}

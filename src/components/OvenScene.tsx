@@ -49,80 +49,71 @@ export const OvenScene: React.FC<OvenSceneProps> = ({ dish, onDone }) => {
       }}
       className="flex-1 flex flex-col items-center justify-center px-4 py-4 min-h-0 relative"
     >
-      {/* Rising Steam Wisps */}
-      <div className="relative flex items-center justify-center w-full max-w-[320px] sm:max-w-[380px]">
-        <div className="absolute -top-10 left-1/4 w-8 h-8 rounded-full bg-white/75 blur-[2px] animate-steam" />
+      {/* Cute Vibrant 3D Toy Oven */}
+      <div className="relative flex items-center justify-center w-full max-w-[320px] sm:max-w-[380px] z-10">
+        <div className="absolute -top-10 left-1/4 w-8 h-8 rounded-full bg-white/85 blur-[2px] animate-steam" />
         <div
-          className="absolute -top-14 left-1/2 w-10 h-10 rounded-full bg-white/80 blur-[2px] animate-steam"
+          className="absolute -top-14 left-1/2 w-10 h-10 rounded-full bg-white/90 blur-[2px] animate-steam"
           style={{ animationDelay: '0.5s' }}
         />
         <div
-          className="absolute -top-10 right-1/4 w-8 h-8 rounded-full bg-white/75 blur-[2px] animate-steam"
+          className="absolute -top-10 right-1/4 w-8 h-8 rounded-full bg-white/85 blur-[2px] animate-steam"
           style={{ animationDelay: '1s' }}
         />
 
-        {/* Cute Retro Pastel Oven */}
-        <div className="w-full rounded-[38px] bg-gradient-to-b from-[#A7F3D0] to-[#6EE7B7] border-[5px] border-[#4A2C1D] shadow-[0_10px_0_#4A2C1D] p-4 sm:p-6">
-          {/* Top Knobs Bar */}
+        <div className="w-full rounded-[38px] bg-gradient-to-b from-emerald-300 via-emerald-400 to-emerald-500 border-[5px] border-[#065F46] shadow-[0_12px_0_#065F46,0_22px_30px_rgba(69,26,3,0.35)] p-4 sm:p-6">
           <div className="flex items-center justify-between px-3 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-full bg-amber-300 border-3 border-[#4A2C1D] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-yellow-300 border-3 border-[#451A03] flex items-center justify-center shadow-sm">
                 <div
-                  className="w-1 h-3 bg-[#4A2C1D] rounded-full origin-bottom"
+                  className="w-1 h-3.5 bg-[#451A03] rounded-full origin-bottom"
                   style={{ transform: `rotate(${progress * 260}deg)` }}
                 />
               </div>
-              <div className="w-7 h-7 rounded-full bg-rose-300 border-3 border-[#4A2C1D]" />
+              <div className="w-8 h-8 rounded-full bg-rose-400 border-3 border-[#451A03] shadow-sm" />
             </div>
 
-            {/* Warm indicator light */}
             <div
-              className={`w-6 h-6 rounded-full border-3 border-[#4A2C1D] transition-colors ${
-                finished ? 'bg-emerald-400 scale-125' : 'bg-orange-400 animate-pulse'
+              className={`w-6 h-6 rounded-full border-3 border-[#451A03] transition-colors ${
+                finished ? 'bg-yellow-300 scale-125' : 'bg-orange-500 animate-pulse'
               }`}
             />
           </div>
 
-          {/* Oven Glass Window */}
           <div
-            className="relative w-full aspect-square rounded-[28px] border-[5px] border-[#4A2C1D] overflow-hidden flex items-center justify-center"
+            className="relative w-full aspect-square rounded-[28px] border-[5px] border-[#451A03] overflow-hidden flex items-center justify-center shadow-inner"
             style={{
               background: finished
-                ? 'radial-gradient(circle, #FEF9C3 0%, #FDE047 100%)'
-                : `radial-gradient(circle, #FFFBEB 0%, rgba(251, 146, 60, ${0.35 + progress * 0.55}) 100%)`,
+                ? 'radial-gradient(circle, #FEF9C3 0%, #FACC15 100%)'
+                : `radial-gradient(circle, #FEF3C7 0%, rgba(239, 68, 68, ${0.42 + progress * 0.45}) 100%)`,
             }}
           >
-            {/* Oven Rack Lines */}
-            <div className="absolute bottom-6 left-4 right-4 h-2 bg-[#4A2C1D]/35 rounded-full" />
+            <div className="absolute bottom-6 left-4 right-4 h-2.5 bg-[#451A03]/40 rounded-full" />
 
-            {/* The Player's Actual Dish Baking Inside! */}
-            <div className="w-[82%] h-[82%]">
+            <div className="w-[84%] h-[84%]">
               <DishRenderer dish={dish} bakeProgress={progress} showPlate={false} />
             </div>
 
-            {/* Glass reflection streak */}
-            <div className="pointer-events-none absolute top-3 left-4 w-5 h-24 rounded-full bg-white/35 rotate-12" />
+            <div className="pointer-events-none absolute top-3 left-4 w-5 h-24 rounded-full bg-white/40 rotate-12" />
 
-            {/* Sparkle Burst on Ding! */}
             {finished && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none animate-pop-in">
-                <Sparkles className="w-24 h-24 text-amber-500 drop-shadow-lg" />
+                <Sparkles className="w-24 h-24 text-yellow-300 drop-shadow-lg" />
               </div>
             )}
           </div>
 
-          {/* Oven Handle */}
-          <div className="mt-4 mx-auto w-2/3 h-4 rounded-full bg-white border-3 border-[#4A2C1D] shadow-sm" />
+          <div className="mt-4 mx-auto w-2/3 h-4.5 rounded-full bg-white border-3 border-[#451A03] shadow-sm" />
         </div>
       </div>
 
-      {/* Progress Dots (Zero Reading) */}
-      <div className="mt-6 flex items-center gap-3">
+      {/* Progress Dots */}
+      <div className="mt-6 flex items-center gap-3 z-10">
         {[0.25, 0.55, 0.85, 1].map((threshold, i) => (
           <div
             key={i}
-            className={`w-5 h-5 rounded-full border-3 border-[#4A2C1D] transition-all duration-300 ${
-              progress >= threshold ? 'bg-amber-400 scale-115' : 'bg-white/70'
+            className={`w-5 h-5 rounded-full border-3 border-[#451A03] transition-all duration-300 ${
+              progress >= threshold ? 'bg-yellow-300 scale-125 shadow-sm' : 'bg-white/80'
             }`}
           />
         ))}

@@ -3,6 +3,8 @@ import type {
   CakeDecorType,
   CakeFlavor,
   FrostingColor,
+  PizzaSauceType,
+  PizzaShape,
   PizzaToppingType,
   ScoopFlavor,
   SmoothieFruit,
@@ -29,31 +31,126 @@ export const ChefHatIcon: React.FC<IconProps> = ({ className = 'w-9 h-9' }) => (
   </svg>
 );
 
-export const TomatoSauceIcon: React.FC<IconProps> = ({ className = 'w-12 h-12' }) => (
+export const RollingPinIcon: React.FC<IconProps> = ({ className = 'w-10 h-10' }) => (
   <svg viewBox="0 0 64 64" className={className} fill="none">
-    <ellipse cx="32" cy="40" rx="22" ry="14" fill="#E53935" stroke="#4A2C1D" strokeWidth="3.5" />
-    <ellipse cx="32" cy="36" rx="18" ry="10" fill="#FF5252" />
-    <path d="M22 33C24 31 28 30 32 30" stroke="#FFCDD2" strokeWidth="3" strokeLinecap="round" />
-    <path
-      d="M34 35L47 14C48.5 11.5 52 12.5 51.5 15.5L46 37"
-      fill="#E2E8F0"
+    <path d="M10 50L18 42M46 14L54 6" stroke="#B45309" strokeWidth="6" strokeLinecap="round" />
+    <rect
+      x="15"
+      y="24"
+      width="36"
+      height="16"
+      rx="7"
+      transform="rotate(-45 33 32)"
+      fill="#F3C77E"
       stroke="#4A2C1D"
       strokeWidth="3.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
     />
-    <circle cx="24" cy="42" r="2.5" fill="#B71C1C" />
-    <circle cx="38" cy="44" r="2" fill="#B71C1C" />
+    <path d="M24 35L35 24" stroke="#FFFBEB" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
   </svg>
+);
+
+export const PizzaShapeIcon: React.FC<{ shape: PizzaShape; className?: string }> = ({
+  shape,
+  className = 'w-12 h-12',
+}) => {
+  switch (shape) {
+    case 'round':
+      return (
+        <svg viewBox="0 0 64 64" className={className} fill="none">
+          <circle cx="32" cy="32" r="22" fill="#F3C77E" stroke="#4A2C1D" strokeWidth="3.5" />
+          <circle cx="32" cy="32" r="15" fill="#FFF3D1" />
+        </svg>
+      );
+    case 'heart':
+      return (
+        <svg viewBox="0 0 64 64" className={className} fill="none">
+          <path
+            d="M32 52C32 52 10 38 10 23C10 15 16 10 23 10C27.5 10 30.5 12.5 32 15C33.5 12.5 36.5 10 41 10C48 10 54 15 54 23C54 38 32 52 32 52Z"
+            fill="#F3C77E"
+            stroke="#4A2C1D"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M32 45C32 45 16 34 16 23C16 18 19.5 15 23.5 15C27 15 30 17.5 32 20.5C34 17.5 37 15 40.5 15C44.5 15 48 18 48 23C48 34 32 45 32 45Z"
+            fill="#FFF3D1"
+          />
+        </svg>
+      );
+    case 'star':
+      return (
+        <svg viewBox="0 0 64 64" className={className} fill="none">
+          <path
+            d="M32 8L39 22L54 24L43 35L46 51L32 43L18 51L21 35L10 24L25 22L32 8Z"
+            fill="#F3C77E"
+            stroke="#4A2C1D"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M32 15L36.5 24.5L47 26L39.5 33.5L41.5 44L32 38.8L22.5 44L24.5 33.5L17 26L27.5 24.5L32 15Z"
+            fill="#FFF3D1"
+          />
+        </svg>
+      );
+    case 'bear':
+      return (
+        <svg viewBox="0 0 64 64" className={className} fill="none">
+          <circle cx="17" cy="18" r="8" fill="#F3C77E" stroke="#4A2C1D" strokeWidth="3.5" />
+          <circle cx="47" cy="18" r="8" fill="#F3C77E" stroke="#4A2C1D" strokeWidth="3.5" />
+          <circle cx="32" cy="36" r="20" fill="#F3C77E" stroke="#4A2C1D" strokeWidth="3.5" />
+          <circle cx="32" cy="36" r="14" fill="#FFF3D1" />
+        </svg>
+      );
+  }
+};
+
+export const PizzaSauceIcon: React.FC<{ sauce: PizzaSauceType; className?: string }> = ({
+  sauce,
+  className = 'w-12 h-12',
+}) => {
+  const palette =
+    sauce === 'tomato'
+      ? { bowl: '#B91C1C', top: '#EF4444', hi: '#FFFFFF', dot: '#991B1B' }
+      : sauce === 'pesto'
+      ? { bowl: '#047857', top: '#10B981', hi: '#FFFFFF', dot: '#065F46' }
+      : { bowl: '#CA8A04', top: '#FACC15', hi: '#FFFFFF', dot: '#92400E' };
+
+  return (
+    <svg viewBox="0 0 64 64" className={className} fill="none">
+      <ellipse cx="32" cy="43" rx="22" ry="13" fill={palette.bowl} stroke="#451A03" strokeWidth="3.2" />
+      <ellipse cx="32" cy="39" rx="22" ry="13" fill={palette.top} stroke="#451A03" strokeWidth="3.2" />
+      <ellipse cx="32" cy="36" rx="17" ry="9" fill={palette.top} />
+      <path d="M19 34C23 30 29 29 35 30" stroke={palette.hi} strokeWidth="3.2" strokeLinecap="round" opacity="0.85" />
+      <path
+        d="M34 35L47 14C48.5 11.5 52 12.5 51.5 15.5L46 37"
+        fill="#F8FAFC"
+        stroke="#451A03"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="24" cy="42" r="2.5" fill={palette.dot} />
+      <circle cx="38" cy="44" r="2" fill={palette.dot} />
+    </svg>
+  );
+};
+
+export const TomatoSauceIcon: React.FC<IconProps> = ({ className = 'w-12 h-12' }) => (
+  <PizzaSauceIcon sauce="tomato" className={className} />
 );
 
 export const ShreddedCheeseIcon: React.FC<IconProps> = ({ className = 'w-12 h-12' }) => (
   <svg viewBox="0 0 64 64" className={className} fill="none">
-    <path d="M12 40L26 24L38 40L12 40Z" fill="#FFD54F" stroke="#4A2C1D" strokeWidth="3" strokeLinejoin="round" />
-    <rect x="16" y="34" width="22" height="6" rx="3" transform="rotate(-14 16 34)" fill="#FFE082" stroke="#4A2C1D" strokeWidth="3" />
-    <rect x="26" y="25" width="24" height="6" rx="3" transform="rotate(18 26 25)" fill="#FFCA28" stroke="#4A2C1D" strokeWidth="3" />
-    <rect x="22" y="42" width="26" height="6" rx="3" transform="rotate(-5 22 42)" fill="#FFE082" stroke="#4A2C1D" strokeWidth="3" />
-    <rect x="12" y="22" width="18" height="5.5" rx="2.75" transform="rotate(25 12 22)" fill="#FFD54F" stroke="#4A2C1D" strokeWidth="2.8" />
+    {/* Puffy 3D mozzarella & cheddar shreds */}
+    <ellipse cx="26" cy="34" rx="13" ry="9" fill="#CA8A04" />
+    <ellipse cx="26" cy="31" rx="13" ry="9" fill="#FEF9C3" stroke="#92400E" strokeWidth="2.8" />
+    <ellipse cx="22" cy="28" rx="5" ry="2.2" fill="#FFFFFF" />
+    <ellipse cx="41" cy="39" rx="12" ry="8" fill="#CA8A04" />
+    <ellipse cx="41" cy="36" rx="12" ry="8" fill="#FDE047" stroke="#92400E" strokeWidth="2.8" />
+    <ellipse cx="37" cy="33" rx="4.5" ry="2" fill="#FFFFFF" />
+    <ellipse cx="33" cy="23" rx="10" ry="7" fill="#FEF08A" stroke="#92400E" strokeWidth="2.8" />
+    <ellipse cx="30" cy="20" rx="4" ry="1.8" fill="#FFFFFF" />
   </svg>
 );
 
@@ -65,13 +162,14 @@ export const PizzaToppingIcon: React.FC<{ type: PizzaToppingType; className?: st
     case 'pepperoni':
       return (
         <svg viewBox="0 0 64 64" className={className} fill="none">
-          <circle cx="32" cy="32" r="22" fill="#D32F2F" stroke="#4A2C1D" strokeWidth="3.5" />
-          <circle cx="32" cy="32" r="17" fill="#E53935" />
-          <circle cx="24" cy="25" r="3.5" fill="#FFCDD2" />
-          <circle cx="39" cy="24" r="2.8" fill="#FFCDD2" />
-          <circle cx="26" cy="40" r="2.8" fill="#FFCDD2" />
-          <circle cx="38" cy="38" r="3.8" fill="#FFCDD2" />
-          <circle cx="32" cy="32" r="2" fill="#B71C1C" />
+          <circle cx="32" cy="36" r="22" fill="#7F1D1D" stroke="#450A0A" strokeWidth="3.2" />
+          <circle cx="32" cy="31" r="22" fill="#DC2626" stroke="#7F1D1D" strokeWidth="3.2" />
+          <circle cx="32" cy="31" r="17" fill="#EF4444" />
+          <path d="M18 22C22 16 30 14 37 16" stroke="#FCA5A5" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="24" cy="25" r="3.4" fill="#FECACA" />
+          <circle cx="39" cy="24" r="2.8" fill="#FECACA" />
+          <circle cx="26" cy="39" r="2.8" fill="#FECACA" />
+          <circle cx="38" cy="37" r="3.6" fill="#FECACA" />
         </svg>
       );
     case 'mushroom':
@@ -79,65 +177,96 @@ export const PizzaToppingIcon: React.FC<{ type: PizzaToppingType; className?: st
         <svg viewBox="0 0 64 64" className={className} fill="none">
           <path
             d="M25 32H39V49C39 51.8 36.8 54 34 54H30C27.2 54 25 51.8 25 49V32Z"
-            fill="#F5E6D3"
-            stroke="#4A2C1D"
-            strokeWidth="3.5"
+            fill="#FFFBEB"
+            stroke="#78350F"
+            strokeWidth="3.4"
           />
           <path
-            d="M11 32C11 19 20 11 32 11C44 11 53 19 53 32C53 34.5 51 36 48 36H16C13 36 11 34.5 11 32Z"
-            fill="#D7B899"
-            stroke="#4A2C1D"
-            strokeWidth="3.5"
+            d="M11 35C11 22 20 13 32 13C44 13 53 22 53 35C53 37.5 51 39 48 39H16C13 39 11 37.5 11 35Z"
+            fill="#92400E"
           />
-          <ellipse cx="25" cy="22" rx="4" ry="2.5" fill="#EFE0CE" />
-          <circle cx="38" cy="24" r="2.5" fill="#EFE0CE" />
+          <path
+            d="M11 31C11 18 20 10 32 10C44 10 53 18 53 31C53 33.5 51 35 48 35H16C13 35 11 33.5 11 31Z"
+            fill="#D97706"
+            stroke="#78350F"
+            strokeWidth="3.4"
+          />
+          <path d="M20 20C24 15 31 14 37 15" stroke="#FEF3C7" strokeWidth="3" strokeLinecap="round" />
         </svg>
       );
     case 'olive':
       return (
         <svg viewBox="0 0 64 64" className={className} fill="none">
-          <circle cx="32" cy="32" r="20" fill="#2D2926" stroke="#181512" strokeWidth="3.5" />
-          <circle cx="32" cy="32" r="9" fill="#FFF8EC" stroke="#181512" strokeWidth="3" />
-          <path d="M20 22C23 18 28 16 33 16" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="32" cy="36" r="20" fill="#020617" />
+          <circle cx="32" cy="31" r="20" fill="#1E293B" stroke="#0F172A" strokeWidth="3.4" />
+          <circle cx="32" cy="31" r="9" fill="#FEF9C3" stroke="#0F172A" strokeWidth="3" />
+          <circle cx="21" cy="21" r="3.2" fill="#FFFFFF" opacity="0.9" />
         </svg>
       );
     case 'pineapple':
       return (
         <svg viewBox="0 0 64 64" className={className} fill="none">
           <path
-            d="M18 22C24 14 40 14 46 22L52 40C44 48 20 48 12 40L18 22Z"
-            fill="#FFD54F"
-            stroke="#4A2C1D"
-            strokeWidth="3.5"
+            d="M18 26C24 18 40 18 46 26L52 44C44 52 20 52 12 44L18 26Z"
+            fill="#CA8A04"
+            stroke="#713F12"
+            strokeWidth="3.2"
             strokeLinejoin="round"
           />
-          <path d="M22 28L38 38M42 28L26 38" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
-          <path d="M24 22H40" stroke="#FFF9C4" strokeWidth="3" strokeLinecap="round" />
+          <path
+            d="M18 21C24 13 40 13 46 21L52 38C44 46 20 46 12 38L18 21Z"
+            fill="#FDE047"
+            stroke="#854D0E"
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <path d="M22 26L38 36M42 26L26 36" stroke="#EAB308" strokeWidth="3" strokeLinecap="round" />
+          <path d="M23 20H37" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" opacity="0.85" />
         </svg>
       );
     case 'pepper':
       return (
         <svg viewBox="0 0 64 64" className={className} fill="none">
           <path
-            d="M16 38C16 24 26 16 38 18C47 20 52 29 48 39C44 47 33 50 24 46"
+            d="M16 41C16 27 26 19 38 21C47 23 52 32 48 42C44 50 33 53 24 49"
+            stroke="#15803D"
+            strokeWidth="11"
+            strokeLinecap="round"
+          />
+          <path
+            d="M16 36C16 22 26 14 38 16C47 18 52 27 48 37C44 45 33 48 24 44"
             stroke="#22C55E"
             strokeWidth="10"
             strokeLinecap="round"
           />
+          <path d="M22 21C28 16 36 16 41 19" stroke="#DCFCE7" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case 'tomato':
+      return (
+        <svg viewBox="0 0 64 64" className={className} fill="none">
+          <circle cx="32" cy="36" r="21" fill="#991B1B" />
+          <circle cx="32" cy="31" r="21" fill="#EF4444" stroke="#7F1D1D" strokeWidth="3.2" />
+          <circle cx="32" cy="31" r="15" fill="#F87171" />
+          <path d="M19 22C23 17 30 16 36 17" stroke="#FECACA" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="25" cy="26" r="3" fill="#FEF08A" />
+          <circle cx="39" cy="26" r="3" fill="#FEF08A" />
+          <circle cx="25" cy="37" r="3" fill="#FEF08A" />
+          <circle cx="39" cy="37" r="3" fill="#FEF08A" />
+        </svg>
+      );
+    case 'basil':
+      return (
+        <svg viewBox="0 0 64 64" className={className} fill="none">
+          <path d="M16 51C14 33 28 17 48 19C50 37 36 53 16 51Z" fill="#065F46" />
           <path
-            d="M16 38C16 24 26 16 38 18C47 20 52 29 48 39C44 47 33 50 24 46"
-            stroke="#15803D"
-            strokeWidth="10"
-            strokeLinecap="round"
-            opacity="0.25"
+            d="M16 47C14 29 28 13 48 15C50 33 36 49 16 47Z"
+            fill="#10B981"
+            stroke="#065F46"
+            strokeWidth="3.2"
+            strokeLinejoin="round"
           />
-          <path
-            d="M16 38C16 24 26 16 38 18C47 20 52 29 48 39C44 47 33 50 24 46"
-            stroke="#4A2C1D"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <path d="M24 23C29 20 35 20 40 22" stroke="#BBF7D0" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M16 47L44 19" stroke="#A7F3D0" strokeWidth="3" strokeLinecap="round" />
         </svg>
       );
     case 'cheese':

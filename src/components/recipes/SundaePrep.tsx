@@ -59,29 +59,31 @@ export const SundaePrep: React.FC<SundaePrepProps> = ({ sundae, onChange, onServ
   };
 
   return (
-    <div className="flex flex-col flex-1 min-h-0 w-full">
-      {/* Live Sundae Preview */}
-      <div className="flex-1 flex items-center justify-center px-4 min-h-0">
-        <div
-          ref={plateRef}
-          className="relative w-full max-w-[300px] sm:max-w-[360px] aspect-square flex items-center justify-center touch-none"
-        >
-          <DishRenderer
-            dish={{
-              recipe: 'sundae',
-              sundae,
-              pizza: { sauceLevel: 0, sauceStrokes: [], cheeseCount: 0, toppings: [] },
-              cake: { flavor: 'vanilla', frosting: null, frostingSpread: 0, frostingStrokes: [], decorations: [] },
-              smoothie: { ingredients: [], blended: false, blendingNow: false, blendedColor: '#FF758F', straw: null },
-            }}
-          />
+    <div className="flex flex-col flex-1 min-h-0 w-full relative">
+      {/* Live 3D Sundae Counter Stage */}
+      <div className="flex-1 flex items-end sm:items-center justify-center px-3 pb-2 sm:pb-4 min-h-0 counter-3d-stage">
+        <div className="counter-3d-plane relative w-full max-w-[350px] sm:max-w-[420px] flex items-center justify-center">
+          <div className="absolute -inset-x-8 -top-3 -bottom-5 rounded-[36px] wood-table-3d border-4 border-[#78350F]" />
+          <div
+            ref={plateRef}
+            className="relative w-full max-w-[295px] sm:max-w-[350px] aspect-square flex items-center justify-center touch-none z-10 -translate-y-2"
+          >
+            <DishRenderer
+              dish={{
+                recipe: 'sundae',
+                sundae,
+                pizza: { shape: 'round', doughRolled: true, sauceType: 'tomato', sauceLevel: 0, sauceStrokes: [], cheeseCount: 0, toppings: [] },
+                cake: { flavor: 'vanilla', frosting: null, frostingSpread: 0, frostingStrokes: [], decorations: [] },
+                smoothie: { ingredients: [], blended: false, blendingNow: false, blendedColor: '#FF758F', straw: null },
+              }}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Bottom Tray */}
-      <div className="wood-plank border-t-4 border-[#4A2C1D] px-3 pt-2.5 pb-4 sm:px-6 sm:pb-5 shrink-0">
+      {/* 3D Toy Arcade Tray */}
+      <div className="wood-plank border-t-[5px] border-[#451A03] px-3 pt-2.5 pb-4 sm:px-6 sm:pb-5 shrink-0 z-20">
         <div className="max-w-xl mx-auto flex flex-col gap-2.5">
-          {/* Visual Stage Tabs */}
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"
@@ -90,10 +92,10 @@ export const SundaePrep: React.FC<SundaePrepProps> = ({ sundae, onChange, onServ
                 sound.playPop(0.95);
                 setTab('scoops');
               }}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-2xl border-3 border-[#4A2C1D] font-bold text-sm transition-transform active:scale-95 ${
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-2xl border-4 border-[#451A03] font-bold text-sm transition-all active:translate-y-1 ${
                 tab === 'scoops'
-                  ? 'bg-emerald-200 text-[#4A2C1D] shadow-[0_3px_0_#4A2C1D]'
-                  : 'bg-white/85 text-[#4A2C1D]/70'
+                  ? 'bg-gradient-to-b from-emerald-300 to-emerald-400 text-[#451A03] shadow-[0_5px_0_#065F46] scale-105'
+                  : 'bg-white text-[#451A03]/80 shadow-[0_3px_0_#78350F]'
               }`}
             >
               <ScoopIcon flavor="strawberry" className="w-7 h-7" />
@@ -107,10 +109,10 @@ export const SundaePrep: React.FC<SundaePrepProps> = ({ sundae, onChange, onServ
                 sound.playPop(1.15);
                 setTab('toppings');
               }}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-2xl border-3 border-[#4A2C1D] font-bold text-sm transition-transform active:scale-95 ${
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-2xl border-4 border-[#451A03] font-bold text-sm transition-all active:translate-y-1 ${
                 tab === 'toppings'
-                  ? 'bg-amber-300 text-[#4A2C1D] shadow-[0_3px_0_#4A2C1D]'
-                  : 'bg-white/85 text-[#4A2C1D]/70'
+                  ? 'bg-gradient-to-b from-yellow-300 to-amber-400 text-[#451A03] shadow-[0_5px_0_#78350F] scale-105'
+                  : 'bg-white text-[#451A03]/80 shadow-[0_3px_0_#78350F]'
               }`}
             >
               <CakeDecorIcon type="cherry" className="w-7 h-7" />
@@ -125,7 +127,7 @@ export const SundaePrep: React.FC<SundaePrepProps> = ({ sundae, onChange, onServ
                   ariaLabel="Waffle cone"
                   active={sundae.container === 'cone'}
                   onTap={() => setContainer('cone')}
-                  bgClass="bg-amber-50"
+                  bgClass="bg-gradient-to-b from-yellow-200 to-amber-300"
                 >
                   <SundaeContainerIcon container="cone" className="w-11 h-11 sm:w-12 sm:h-12" />
                 </DraggableIngredient>
@@ -134,7 +136,7 @@ export const SundaePrep: React.FC<SundaePrepProps> = ({ sundae, onChange, onServ
                   ariaLabel="Sundae bowl"
                   active={sundae.container === 'bowl'}
                   onTap={() => setContainer('bowl')}
-                  bgClass="bg-sky-50"
+                  bgClass="bg-gradient-to-b from-sky-200 to-sky-300"
                 >
                   <SundaeContainerIcon container="bowl" className="w-11 h-11 sm:w-12 sm:h-12" />
                 </DraggableIngredient>
@@ -206,7 +208,6 @@ export const SundaePrep: React.FC<SundaePrepProps> = ({ sundae, onChange, onServ
               </div>
             )}
 
-            {/* Big Glowing Green Serve Button */}
             <button
               type="button"
               aria-label="Eat sundae"
@@ -215,10 +216,11 @@ export const SundaePrep: React.FC<SundaePrepProps> = ({ sundae, onChange, onServ
                 sound.playDing();
                 onServe();
               }}
-              className="w-20 sm:w-24 h-36 sm:h-40 rounded-3xl border-4 border-[#14532D] bg-gradient-to-b from-emerald-400 to-green-500 shadow-[0_6px_0_#14532D] active:translate-y-1.5 active:shadow-[0_2px_0_#14532D] flex flex-col items-center justify-center gap-1.5 transition-transform shrink-0 animate-pulse-glow"
+              className="relative overflow-hidden w-[68px] sm:w-24 h-32 sm:h-40 rounded-3xl border-4 border-[#14532D] bg-gradient-to-b from-emerald-300 via-emerald-400 to-green-600 shadow-[0_7px_0_#14532D] active:translate-y-[5px] active:shadow-[0_2px_0_#14532D] flex flex-col items-center justify-center gap-1 transition-all shrink-0 animate-pulse-glow"
             >
-              <Check className="w-12 h-12 text-white stroke-[4]" />
-              <span className="text-sm sm:text-base font-bold text-white drop-shadow-sm">Yum!</span>
+              <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-2.5 right-2.5 h-3 rounded-full bg-white/55" />
+              <Check className="w-11 h-11 text-white stroke-[4] relative z-10" />
+              <span className="text-xs sm:text-base font-bold text-white drop-shadow-sm relative z-10">Yum!</span>
             </button>
           </div>
         </div>

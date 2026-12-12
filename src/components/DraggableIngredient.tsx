@@ -21,7 +21,7 @@ export const DraggableIngredient: React.FC<DraggableIngredientProps> = ({
   dropTargetRef,
   active = false,
   highlightPulse = false,
-  bgClass = 'bg-white',
+  bgClass = 'bg-gradient-to-b from-white to-amber-100',
   children,
 }) => {
   const [dragging, setDragging] = useState<{ x: number; y: number } | null>(null);
@@ -59,8 +59,7 @@ export const DraggableIngredient: React.FC<DraggableIngredientProps> = ({
 
     if (dropTargetRef?.current && onDropOnTarget) {
       const rect = dropTargetRef.current.getBoundingClientRect();
-      // Generous toddler hitbox around the food plate
-      const pad = 28;
+      const pad = 34;
       if (
         e.clientX >= rect.left - pad &&
         e.clientX <= rect.right + pad &&
@@ -69,8 +68,8 @@ export const DraggableIngredient: React.FC<DraggableIngredientProps> = ({
       ) {
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        const normX = Math.max(-0.85, Math.min(0.85, (e.clientX - cx) / (rect.width / 2)));
-        const normY = Math.max(-0.85, Math.min(0.85, (e.clientY - cy) / (rect.height / 2)));
+        const normX = Math.max(-0.88, Math.min(0.88, (e.clientX - cx) / (rect.width / 2)));
+        const normY = Math.max(-0.88, Math.min(0.88, (e.clientY - cy) / (rect.height / 2)));
         onDropOnTarget(normX, normY, e.clientX, e.clientY);
         return;
       }
@@ -89,19 +88,26 @@ export const DraggableIngredient: React.FC<DraggableIngredientProps> = ({
           startPos.current = null;
           setDragging(null);
         }}
-        className={`relative flex items-center justify-center rounded-3xl border-4 transition-transform duration-150 active:scale-90 touch-none select-none min-w-[68px] min-h-[68px] sm:min-w-[78px] sm:min-h-[78px] p-2 shadow-[0_5px_0_rgba(74,44,29,0.22)] ${bgClass} ${
+        className={`relative overflow-hidden flex items-center justify-center rounded-2xl sm:rounded-3xl border-4 border-[#451A03] transition-all duration-100 touch-none select-none min-w-[54px] min-h-[58px] sm:min-w-[76px] sm:min-h-[76px] p-1.5 sm:p-2 shadow-[0_7px_0_#78350F,0_10px_14px_rgba(69,26,3,0.28)] active:translate-y-[5px] active:shadow-[0_2px_0_#78350F] ${bgClass} ${
           active
-            ? 'border-amber-400 ring-4 ring-amber-300/60 scale-105'
-            : 'border-[#4A2C1D]'
+            ? 'ring-4 ring-yellow-300 border-amber-500 scale-105'
+            : ''
         } ${highlightPulse ? 'animate-pulse-glow' : ''}`}
       >
-        <div className="pointer-events-none flex items-center justify-center">{children}</div>
+        {/* Glossy 3D Arcade Button Top Highlight */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1 left-2 right-2 h-2.5 rounded-full bg-white/75"
+        />
+        <div className="pointer-events-none relative z-10 flex items-center justify-center drop-shadow-sm">
+          {children}
+        </div>
       </button>
 
       {dragging &&
         createPortal(
           <div
-            className="fixed z-50 pointer-events-none -translate-x-1/2 -translate-y-1/2 scale-125 drop-shadow-xl"
+            className="fixed z-50 pointer-events-none -translate-x-1/2 -translate-y-1/2 scale-135 drop-shadow-2xl"
             style={{ left: dragging.x, top: dragging.y }}
           >
             {children}

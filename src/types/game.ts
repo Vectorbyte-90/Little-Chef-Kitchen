@@ -2,12 +2,17 @@ export type RecipeId = 'pizza' | 'cake' | 'sundae' | 'smoothie';
 
 export type GameStage = 'menu' | 'prep' | 'cooking' | 'eat' | 'celebrate';
 
+export type PizzaShape = 'round' | 'heart' | 'star' | 'bear';
+export type PizzaSauceType = 'tomato' | 'pesto' | 'cheddar';
+
 export type PizzaToppingType =
   | 'pepperoni'
   | 'mushroom'
   | 'olive'
   | 'pineapple'
   | 'pepper'
+  | 'tomato'
+  | 'basil'
   | 'cheese';
 
 export interface PlacedItem<T extends string = string> {
@@ -21,8 +26,11 @@ export interface PlacedItem<T extends string = string> {
 }
 
 export interface PizzaState {
+  shape: PizzaShape;
+  doughRolled: boolean;
+  sauceType: PizzaSauceType;
   sauceLevel: number; // 0 to 1
-  sauceStrokes: Array<{ x: number; y: number }>;
+  sauceStrokes: Array<{ x: number; y: number; color: string }>;
   cheeseCount: number;
   toppings: PlacedItem<PizzaToppingType>[];
 }

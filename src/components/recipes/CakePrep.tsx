@@ -82,43 +82,45 @@ export const CakePrep: React.FC<CakePrepProps> = ({ cake, onChange, onBake }) =>
   };
 
   return (
-    <div className="flex flex-col flex-1 min-h-0 w-full">
-      {/* Live Cake Preview */}
-      <div className="flex-1 flex items-center justify-center px-4 min-h-0">
-        <div
-          ref={plateRef}
-          onPointerDown={(e) => {
-            sound.unlock();
-            setSpreading(true);
-            if (tab === 'base' || cake.frosting) {
-              spreadFrostingPoint(e.clientX, e.clientY);
-            }
-          }}
-          onPointerMove={(e) => {
-            if (spreading && (tab === 'base' || cake.frosting)) {
-              spreadFrostingPoint(e.clientX, e.clientY);
-            }
-          }}
-          onPointerUp={() => setSpreading(false)}
-          onPointerCancel={() => setSpreading(false)}
-          className="relative w-full max-w-[300px] sm:max-w-[360px] aspect-square flex items-center justify-center touch-none"
-        >
-          <DishRenderer
-            dish={{
-              recipe: 'cake',
-              cake,
-              pizza: { sauceLevel: 0, sauceStrokes: [], cheeseCount: 0, toppings: [] },
-              sundae: { container: 'cone', scoops: [], syrup: null, whippedCream: false, sprinkles: false, cherry: false },
-              smoothie: { ingredients: [], blended: false, blendingNow: false, blendedColor: '#FF758F', straw: null },
+    <div className="flex flex-col flex-1 min-h-0 w-full relative">
+      {/* Live 3D Cake Counter Stage */}
+      <div className="flex-1 flex items-end sm:items-center justify-center px-3 pb-2 sm:pb-4 min-h-0 counter-3d-stage">
+        <div className="counter-3d-plane relative w-full max-w-[350px] sm:max-w-[420px] flex items-center justify-center">
+          <div className="absolute -inset-x-8 -top-3 -bottom-5 rounded-[36px] wood-table-3d border-4 border-[#78350F]" />
+          <div
+            ref={plateRef}
+            onPointerDown={(e) => {
+              sound.unlock();
+              setSpreading(true);
+              if (tab === 'base' || cake.frosting) {
+                spreadFrostingPoint(e.clientX, e.clientY);
+              }
             }}
-          />
+            onPointerMove={(e) => {
+              if (spreading && (tab === 'base' || cake.frosting)) {
+                spreadFrostingPoint(e.clientX, e.clientY);
+              }
+            }}
+            onPointerUp={() => setSpreading(false)}
+            onPointerCancel={() => setSpreading(false)}
+            className="relative w-full max-w-[295px] sm:max-w-[350px] aspect-square flex items-center justify-center touch-none z-10 -translate-y-2"
+          >
+            <DishRenderer
+              dish={{
+                recipe: 'cake',
+                cake,
+                pizza: { shape: 'round', doughRolled: true, sauceType: 'tomato', sauceLevel: 0, sauceStrokes: [], cheeseCount: 0, toppings: [] },
+                sundae: { container: 'cone', scoops: [], syrup: null, whippedCream: false, sprinkles: false, cherry: false },
+                smoothie: { ingredients: [], blended: false, blendingNow: false, blendedColor: '#FF758F', straw: null },
+              }}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Bottom Tray */}
-      <div className="wood-plank border-t-4 border-[#4A2C1D] px-3 pt-2.5 pb-4 sm:px-6 sm:pb-5 shrink-0">
+      {/* 3D Toy Arcade Tray */}
+      <div className="wood-plank border-t-[5px] border-[#451A03] px-3 pt-2.5 pb-4 sm:px-6 sm:pb-5 shrink-0 z-20">
         <div className="max-w-xl mx-auto flex flex-col gap-2.5">
-          {/* Big Visual Mode Tabs (Cake/Frosting vs Toppings/Candles) */}
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"
@@ -127,10 +129,10 @@ export const CakePrep: React.FC<CakePrepProps> = ({ cake, onChange, onBake }) =>
                 sound.playPop(0.95);
                 setTab('base');
               }}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-2xl border-3 border-[#4A2C1D] font-bold text-sm transition-transform active:scale-95 ${
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-2xl border-4 border-[#451A03] font-bold text-sm transition-all active:translate-y-1 ${
                 tab === 'base'
-                  ? 'bg-amber-300 text-[#4A2C1D] shadow-[0_3px_0_#4A2C1D]'
-                  : 'bg-white/85 text-[#4A2C1D]/70'
+                  ? 'bg-gradient-to-b from-yellow-300 to-amber-400 text-[#451A03] shadow-[0_5px_0_#78350F] scale-105'
+                  : 'bg-white text-[#451A03]/80 shadow-[0_3px_0_#78350F]'
               }`}
             >
               <CakeFlavorIcon flavor={cake.flavor} className="w-7 h-7" />
@@ -144,10 +146,10 @@ export const CakePrep: React.FC<CakePrepProps> = ({ cake, onChange, onBake }) =>
                 sound.playPop(1.15);
                 setTab('decor');
               }}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-2xl border-3 border-[#4A2C1D] font-bold text-sm transition-transform active:scale-95 ${
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-2xl border-4 border-[#451A03] font-bold text-sm transition-all active:translate-y-1 ${
                 tab === 'decor'
-                  ? 'bg-pink-300 text-[#4A2C1D] shadow-[0_3px_0_#4A2C1D]'
-                  : 'bg-white/85 text-[#4A2C1D]/70'
+                  ? 'bg-gradient-to-b from-pink-300 to-pink-400 text-[#451A03] shadow-[0_5px_0_#9D174D] scale-105'
+                  : 'bg-white text-[#451A03]/80 shadow-[0_3px_0_#78350F]'
               }`}
             >
               <CakeDecorIcon type="candle" className="w-7 h-7" />
@@ -166,7 +168,7 @@ export const CakePrep: React.FC<CakePrepProps> = ({ cake, onChange, onBake }) =>
                     onTap={() => pickFlavor(f)}
                     onDropOnTarget={() => pickFlavor(f)}
                     dropTargetRef={plateRef}
-                    bgClass="bg-amber-50"
+                    bgClass="bg-gradient-to-b from-yellow-100 to-amber-200"
                   >
                     <CakeFlavorIcon flavor={f} className="w-11 h-11 sm:w-12 sm:h-12" />
                   </DraggableIngredient>
@@ -180,7 +182,7 @@ export const CakePrep: React.FC<CakePrepProps> = ({ cake, onChange, onBake }) =>
                     onTap={() => pickFrosting(c)}
                     onDropOnTarget={() => pickFrosting(c)}
                     dropTargetRef={plateRef}
-                    bgClass="bg-pink-50"
+                    bgClass="bg-gradient-to-b from-pink-100 to-pink-200"
                   >
                     <FrostingIcon color={c} className="w-11 h-11 sm:w-12 sm:h-12" />
                   </DraggableIngredient>
@@ -195,7 +197,7 @@ export const CakePrep: React.FC<CakePrepProps> = ({ cake, onChange, onBake }) =>
                     onTap={() => addDecor(d)}
                     onDropOnTarget={(nx, ny) => addDecor(d, nx, ny)}
                     dropTargetRef={plateRef}
-                    bgClass="bg-white"
+                    bgClass="bg-gradient-to-b from-white to-sky-100"
                   >
                     <CakeDecorIcon type={d} className="w-12 h-12 sm:w-14 sm:h-14" />
                   </DraggableIngredient>
@@ -203,7 +205,6 @@ export const CakePrep: React.FC<CakePrepProps> = ({ cake, onChange, onBake }) =>
               </div>
             )}
 
-            {/* Big Glowing Green Bake Button */}
             <button
               type="button"
               aria-label="Bake cake"
@@ -212,10 +213,11 @@ export const CakePrep: React.FC<CakePrepProps> = ({ cake, onChange, onBake }) =>
                 sound.playPop(1.25);
                 onBake();
               }}
-              className="w-20 sm:w-24 h-36 sm:h-40 rounded-3xl border-4 border-[#14532D] bg-gradient-to-b from-emerald-400 to-green-500 shadow-[0_6px_0_#14532D] active:translate-y-1.5 active:shadow-[0_2px_0_#14532D] flex flex-col items-center justify-center gap-1.5 transition-transform shrink-0 animate-pulse-glow"
+              className="relative overflow-hidden w-[68px] sm:w-24 h-32 sm:h-40 rounded-3xl border-4 border-[#14532D] bg-gradient-to-b from-emerald-300 via-emerald-400 to-green-600 shadow-[0_7px_0_#14532D] active:translate-y-[5px] active:shadow-[0_2px_0_#14532D] flex flex-col items-center justify-center gap-1 transition-all shrink-0 animate-pulse-glow"
             >
-              <OvenButtonIcon className="w-12 h-12 sm:w-14 sm:h-14" />
-              <span className="text-sm sm:text-base font-bold text-white drop-shadow-sm">Bake!</span>
+              <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-2.5 right-2.5 h-3 rounded-full bg-white/55" />
+              <OvenButtonIcon className="w-10 h-10 sm:w-14 sm:h-14 relative z-10" />
+              <span className="text-xs sm:text-base font-bold text-white drop-shadow-sm relative z-10">Bake!</span>
             </button>
           </div>
         </div>
